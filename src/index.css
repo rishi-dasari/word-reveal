@@ -1,0 +1,129 @@
+/* src/index.css
+ * ─────────────────────────────────────────────────────────────
+ * Global styles, CSS design tokens, resets, and animations.
+ * Theme: Dark terminal / game-board aesthetic.
+ * Fonts: Bebas Neue (display) + Space Mono (mono body)
+ * ─────────────────────────────────────────────────────────────
+ */
+
+/* ── Reset ────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Design tokens ────────────────────────────────────────── */
+:root {
+  /* Backgrounds */
+  --bg:         #0f0f13;   /* near-black page background         */
+  --bg-card:    #17171e;   /* card / panel background            */
+  --bg-raised:  #1e1e28;   /* slightly elevated surfaces         */
+  --bg-input:   #12121a;   /* text input background              */
+
+  /* Borders */
+  --border:     #2a2a38;
+  --border-lit: #3a3a52;
+
+  /* Text */
+  --text:       #e8e8f0;   /* primary text — warm white          */
+  --text-dim:   #6a6a88;   /* secondary / muted text             */
+  --text-faint: #2e2e40;   /* very faint — placeholders          */
+
+  /* Accent — electric lime green (game / terminal feel) */
+  --accent:     #b8ff57;
+  --accent-dim: rgba(184,255,87,0.12);
+  --accent-glow:rgba(184,255,87,0.30);
+
+  /* Letter state colours (Hangman feedback) */
+  --correct:    #b8ff57;   /* letter correct AND in right place  */
+  --present:    #ffd166;   /* letter in word but wrong place     */
+  --absent:     #3a3a52;   /* letter not in word                 */
+  --blank:      #2a2a38;   /* unfilled blank slot                */
+
+  /* Level colours */
+  --lvl1: #ff6b6b;   /* Level 1 — Easy (red, more info)    */
+  --lvl2: #ffd166;   /* Level 2 — Medium (amber)           */
+  --lvl3: #b8ff57;   /* Level 3 — Hard (green, less info)  */
+
+  /* Typography */
+  --font-display: 'Bebas Neue', sans-serif;
+  --font-mono:    'Space Mono', monospace;
+
+  /* Spacing scale */
+  --gap-sm:  8px;
+  --gap-md:  16px;
+  --gap-lg:  24px;
+  --gap-xl:  40px;
+}
+
+/* ── Body ─────────────────────────────────────────────────── */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 100vh;
+  /* Subtle grid texture — gives depth to the dark background */
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center center;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-lit); border-radius: 2px; }
+
+/* ── Focus ring ───────────────────────────────────────────── */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ════════════════════════════════════════════════════════════
+   KEYFRAME ANIMATIONS
+   ════════════════════════════════════════════════════════════ */
+
+/* Letter slot reveal — pops in with scale bounce */
+@keyframes letterReveal {
+  0%   { transform: scale(0.5) rotateX(90deg); opacity: 0; }
+  60%  { transform: scale(1.1) rotateX(-5deg); }
+  100% { transform: scale(1)   rotateX(0deg);  opacity: 1; }
+}
+
+/* Wrong guess shake — shakes the blank row */
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  15%     { transform: translateX(-8px); }
+  35%     { transform: translateX(8px); }
+  55%     { transform: translateX(-5px); }
+  75%     { transform: translateX(5px); }
+}
+
+/* Pulse glow — used on correct reveals */
+@keyframes pulse {
+  0%,100% { box-shadow: 0 0 0 0 var(--accent-glow); }
+  50%     { box-shadow: 0 0 12px 4px var(--accent-glow); }
+}
+
+/* Slide up — panels entering from below */
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+/* Fade in */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Win bounce — whole board bounces on win */
+@keyframes winBounce {
+  0%,100% { transform: translateY(0); }
+  30%     { transform: translateY(-12px); }
+  60%     { transform: translateY(-5px); }
+}
+
+/* Blink cursor */
+@keyframes blink {
+  0%,100% { opacity: 1; }
+  50%     { opacity: 0; }
+}
